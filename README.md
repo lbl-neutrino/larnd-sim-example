@@ -97,6 +97,16 @@ You can also produce a PDF of validation plots as follows:
 
 The PDF file will be produced in the same directory as the HDF5 file.
 
+## Running with an AI agent
+
+An AI coding agent (for example Claude Code or Codex) with authenticated Perlmutter access can build, submit, monitor and validate a run for you. Start the agent from a clone of this repository on Perlmutter, preferably on `$PSCRATCH`. It reads [`AGENTS.md`](AGENTS.md), which points to the [`larnd-sim-run` skill](skills/larnd-sim-run/SKILL.md). The skill builds a fresh upstream larnd-sim checkout and venv in a timestamped campaign directory under `$PSCRATCH` and leaves this repository's `larnd-sim/` and venvs untouched. It submits at most one Slurm job per request, validates the output and writes a run report.
+
+Sample prompt:
+
+> Read `AGENTS.md` and use the `larnd-sim-run` skill. On Perlmutter, prepare the `develop` branch on scratch and submit one `2x2` run with all events and a wall time limit of `00:30:00`. Share the Slurm job ID, monitor it, and write the validation result to the run report.
+
+Change the branch, config (`2x2`, `ndlar_light`, `fsd`, …), event count or wall time as needed, and add a reference HDF5 to check the output with `compare_files.py`. See [`AGENTS.md`](AGENTS.md) for more prompts, and [`examples/sample-run-2x2-all-events.md`](examples/sample-run-2x2-all-events.md) for what the agent reported and the run report it wrote for the prompt above.
+
 ## Using the profiling output
 
 After setting the `LARNDSIM_PROFILER` environment variable to `nsys` or `ncu` and running the simulation (or a miniapp), the profiling output will be available in `$SCRATCH/larnd-sim-output/nsys`. This output can be copied to your machine and inspected in the appropriate GUI, as follows:
